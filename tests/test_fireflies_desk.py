@@ -276,6 +276,19 @@ class TestDownloads(Harness):
         self.assertIn("**Alex:** One. Two.", text)
         self.assertEqual(text.count("**Alex:**"), 1)
 
+    def test_23b_empty_results_explain_which_kind_of_empty(self):
+        pending = mock.make_meeting("d3", "Still cooking", BASE_MS, summary=False, sentences=0)
+        pending["sentences"] = []
+        text = render.render_transcript(pending)
+        self.assertIn("still processing", text)
+
+        skipped = mock.make_meeting("d4", "Too short", BASE_MS, summary=False, sentences=0)
+        skipped["sentences"] = []
+        skipped["meeting_info"]["summary_status"] = "skipped"
+        text = render.render_summary(skipped)
+        self.assertIn("skipped this meeting", text)
+        self.assertNotIn("still processing", text)
+
     def test_24_destination_override_is_honoured(self):
         elsewhere = self.tmp / "elsewhere"
         result = core.download("d1", ["summary"], directory=elsewhere)

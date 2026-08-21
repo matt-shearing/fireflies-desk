@@ -178,6 +178,25 @@ def _paragraphs(sentences: list[dict[str, Any]] | None) -> list[tuple[str, str, 
     return [(start, speaker, " ".join(parts)) for start, speaker, parts in blocks]
 
 
+def _missing(kind: str, status: str) -> str:
+    """Say which of the two reasons produced an empty file — they need
+    different things from the reader. 'skipped' is Fireflies declining to
+    process a meeting, usually a short one, and no amount of waiting fixes it."""
+    state = (status or "").strip().lower()
+    if state == "skipped":
+        return (
+            f"_Fireflies skipped this meeting, so there is no {kind}. That "
+            f"usually means it was too short to process. The recording itself "
+            f"is still in Fireflies._\n"
+        )
+    if state in ("processing", "pending", ""):
+        return (
+            f"_Fireflies is still processing this meeting, so the {kind} is "
+            f"not ready yet. Download it again in a few minutes._\n"
+        )
+    return f"_Fireflies returned no {kind} for this meeting (status: {status})._\n"
+
+
 def render_transcript(
     detail: dict[str, Any], *, include_timestamps: bool = True, with_front_matter: bool = True
 ) -> str:
@@ -191,11 +210,7 @@ def render_transcript(
 
     blocks = _paragraphs(detail.get("sentences"))
     if not blocks:
-        status = meeting["summary_status"] or "unknown"
-        parts.append(
-            f"_No transcript sentences returned by Fireflies "
-            f"(processing status: {status}). Try again once processing finishes._\n"
-        )
+        parts.append(_missing("transcript", meeting["summary_status"]))
     else:
         body = []
         for start, speaker, text in blocks:
@@ -236,11 +251,7 @@ def render_summary(
     if sections:
         parts.append("\n".join(sections))
     else:
-        status = meeting["summary_status"] or "unknown"
-        parts.append(
-            f"_Fireflies has not returned an AI summary for this meeting "
-            f"(status: {status})._\n"
-        )
+        parts.append(_missing("summary", meeting["summary_status"]))
     return "\n".join(parts)
 
 
