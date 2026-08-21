@@ -59,7 +59,7 @@ _No response_
 The bar widget is the front end for a local user service in the same
 repository. The applet renders state the service writes and shells out to its
 CLI; it makes no network calls of its own. Installation is a single
-`install.sh` that touches only the user's own files and never uses sudo.
+`install.sh` that touches only the user's own files and asks for no elevation.
 
 ### Submission checklist
 

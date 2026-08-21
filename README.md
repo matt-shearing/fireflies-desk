@@ -23,7 +23,7 @@ Three surfaces over one small daemon:
 
 ## Requirements
 
-- **Python 3.11+** — standard library only. No pip install, no node, no build step.
+- **Python 3.11+** — standard library only: no third-party packages, no node, no build step.
 - **libnotify** (`notify-send`) for desktop notifications. Optional; without it
   the web app and applet still work.
 - **[Omarchy](https://omarchy.org) 4** for the bar applet. Optional; the daemon
@@ -208,7 +208,7 @@ loopback service that anything running as you could reach anyway — but it does
 mean: do not port-forward it.
 
 The installer touches only your own files: `~/.local/bin`, `~/.local/share`,
-`~/.config`, and a systemd **user** unit. It never uses sudo. Enabling the applet
+`~/.config`, and a systemd **user** unit. No step asks for elevation. Enabling the applet
 edits `~/.config/omarchy/shell.json` through `omarchy plugin enable`, after
 copying the file to a timestamped backup beside it.
 
