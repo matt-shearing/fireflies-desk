@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "contra.fireflies",
+  "name": "Fireflies",
+  "version": "1.0.0",
+  "author": "contra",
+  "license": "MIT",
+  "description": "New Fireflies.ai meeting recordings on the bar, with one-click Markdown transcript and summary downloads to a folder you choose.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "omarchy/Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Fireflies",
+    "description": "Shows when a new meeting recording is ready and saves the transcript and summary where you told it to.",
+    "category": "AI",
+    "aliases": [
+      "fireflies",
+      "meetings",
+      "transcripts",
+      "recordings"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "maxRows": 8,
+      "hideWhenEmpty": false
+    },
+    "schema": [
+      {
+        "key": "maxRows",
+        "type": "integer",
+        "label": "Meetings listed in the panel",
+        "min": 3,
+        "max": 20,
+        "step": 1,
+        "defaultValue": 8
+      },
+      {
+        "key": "hideWhenEmpty",
+        "type": "boolean",
+        "label": "Hide the icon when there is nothing new",
+        "defaultValue": false
+      }
+    ]
+  },
+  "homepage": "https://github.com/matt-shearing/fireflies-desk",
+  "repository": "https://github.com/matt-shearing/fireflies-desk"
+}

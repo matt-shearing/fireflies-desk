@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireflies Desk</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="/icon.svg" alt="" width="26" height="26">
+    <div>
+      <h1>Fireflies</h1>
+      <p id="subtitle">meeting inbox</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="status-pill" class="pill">…</span>
+    <button id="refresh" class="btn">Check now</button>
+    <button id="mark-all" class="btn ghost" hidden>Mark all seen</button>
+    <button id="settings-toggle" class="btn ghost" aria-label="Settings">Settings</button>
+  </div>
+</header>
+
+<main>
+  <!-- First run -->
+  <section id="setup" class="card setup" hidden>
+    <h2>Connect your Fireflies account</h2>
+    <p>
+      Open <a href="https://app.fireflies.ai/integrations" target="_blank" rel="noreferrer">app.fireflies.ai
+      → Integrations → Fireflies API</a> and copy your API key.
+    </p>
+    <form id="key-form">
+      <input id="key-input" type="password" autocomplete="off" spellcheck="false"
+             placeholder="Paste your Fireflies API key">
+      <button class="btn primary" type="submit">Verify &amp; save</button>
+    </form>
+    <p class="muted">
+      The key is checked against the Fireflies API before anything is written. It is stored
+      with <code>600</code> permissions in <code id="key-file">~/.config/fireflies-desk/env</code>,
+      and never sent anywhere except Fireflies.
+    </p>
+    <p id="key-error" class="error" hidden></p>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="card" hidden>
+    <h2>Settings</h2>
+
+    <div class="field">
+      <label for="download_dir">Where downloads go</label>
+      <input id="download_dir" data-config="download_dir" type="text" spellcheck="false">
+      <div id="presets" class="presets"></div>
+    </div>
+
+    <details class="advanced">
+      <summary>Send transcripts and summaries to different folders</summary>
+      <div class="field">
+        <label for="transcript_dir">Transcripts</label>
+        <input id="transcript_dir" data-config="transcript_dir" type="text" spellcheck="false"
+               placeholder="(same as above)">
+      </div>
+      <div class="field">
+        <label for="summary_dir">Summaries</label>
+        <input id="summary_dir" data-config="summary_dir" type="text" spellcheck="false"
+               placeholder="(same as above)">
+      </div>
+      <div class="field">
+        <label for="filename_template">File name template</label>
+        <input id="filename_template" data-config="filename_template" type="text" spellcheck="false">
+        <p class="muted">Available: <code>{date}</code> <code>{slug}</code> <code>{kind}</code>
+          <code>{id}</code>. <code>.md</code> is added for you.</p>
+      </div>
+    </details>
+
+    <div class="grid">
+      <div class="field">
+        <label for="poll_interval_minutes">Check every (minutes)</label>
+        <input id="poll_interval_minutes" data-config="poll_interval_minutes" type="number" min="1" max="1440">
+      </div>
+      <div class="field">
+        <label for="lookback_days">Look back (days)</label>
+        <input id="lookback_days" data-config="lookback_days" type="number" min="1" max="365">
+      </div>
+      <div class="field">
+        <label for="port">Web app port</label>
+        <input id="port" data-config="port" type="number" min="1024" max="65535">
+        <p class="muted">Restart the service to move ports.</p>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" data-config="notify"><span>Desktop notification for new recordings</span></label>
+      <label class="toggle"><input type="checkbox" data-config="notify_actions"><span>Put Download / Open buttons on the notification</span></label>
+      <label class="toggle"><input type="checkbox" data-config="auto_download"><span>Download both files automatically when a recording appears</span></label>
+      <label class="toggle"><input type="checkbox" data-config="skip_silent"><span>Ignore silent meetings (nobody spoke)</span></label>
+      <label class="toggle"><input type="checkbox" data-config="include_timestamps"><span>Timestamps in transcripts</span></label>
+      <label class="toggle"><input type="checkbox" data-config="front_matter"><span>YAML front matter (Obsidian)</span></label>
+    </div>
+
+    <div class="settings-footer">
+      <span id="settings-saved" class="muted"></span>
+      <button id="settings-close" class="btn ghost">Done</button>
+    </div>
+  </section>
+
+  <!-- Meetings -->
+  <section id="list-wrap">
+    <div id="empty" class="card empty" hidden>
+      <h2>No meetings yet</h2>
+      <p>Nothing in the last <span id="empty-days">30</span> days. Press <strong>Check now</strong>
+         after your next call, or widen the lookback window in Settings.</p>
+    </div>
+    <div id="meetings"></div>
+  </section>
+</main>
+
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>

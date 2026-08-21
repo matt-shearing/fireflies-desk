@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Fireflies
+GenericName=Meeting inbox
+Comment=New Fireflies recordings, with Markdown transcripts and summaries
+Exec=__CLI__ open
+Icon=fireflies-desk
+Terminal=false
+StartupNotify=true
+Categories=Office;Utility;
+Keywords=fireflies;meeting;transcript;summary;notes;

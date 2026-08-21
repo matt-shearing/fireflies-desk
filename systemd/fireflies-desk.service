@@ -1,0 +1,18 @@
+[Unit]
+Description=Fireflies Desk — local meeting inbox (web app + poller)
+Documentation=file://__ROOT__/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=__ROOT__/bin/fireflies-desk serve
+Restart=on-failure
+RestartSec=15
+Nice=5
+# The poller is idle almost all of the time; keep it out of the way.
+CPUWeight=20
+IOWeight=20
+
+[Install]
+WantedBy=default.target
