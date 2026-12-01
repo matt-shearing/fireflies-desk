@@ -56,6 +56,8 @@ DEFAULTS: dict[str, Any] = {
     "key_file": "",
     # Extra one-click destinations in the web app. [{"label": ..., "path": ...}]
     "dir_presets": [],
+    # Extra Host header values allowed beyond loopback (e.g. a Tailscale Serve hostname).
+    "allowed_hosts": [],
 }
 
 # Offered as one-click destinations in the web UI unless config supplies its own.

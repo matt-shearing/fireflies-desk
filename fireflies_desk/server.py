@@ -7,6 +7,7 @@ only thing that should ever reach it.
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from http import HTTPStatus
@@ -84,7 +85,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def _host_ok(self) -> bool:
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
-        return host in ALLOWED_HOSTS or host == ""
+        if host in ALLOWED_HOSTS or host == "":
+            return True
+        extra = {
+            h.strip().lower()
+            for h in os.environ.get("FIREFLIES_DESK_ALLOWED_HOSTS", "").split(",")
+            if h.strip()
+        }
+        cfg_hosts = config.load().get("allowed_hosts") or []
+        if isinstance(cfg_hosts, list):
+            extra.update(str(h).strip().lower() for h in cfg_hosts if str(h).strip())
+        return host.lower() in extra
 
     def _send(self, status: int, body: bytes, content_type: str) -> None:
         self.send_response(status)
